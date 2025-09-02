@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Beli Kopi Cinta – Dukungan Komunitas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8e5a2b;
+      --primary-dark: #6f401e;
+      --accent: #d6a77a;
+      --bg: #fcf6ef;
+      --white: #fff;
+      --shadow: 0 4px 14px #b8875d18;
+      --radius: 15px;
+      --input-bg: #f9f5f2;
+      --border-color: #ecd3b7;
+      --button-radius: 2rem;
+      --transition: .18s;
+      --info-accent: #ffe5ba;
+      --info-head: #223449;
+      --info-success: #3ca05c;
+      --info-soft: #fcf9f3;
+      --payinfo-btn: #fff3df;
+      --payinfo-btn-border: #e5c198;
+      --payinfo-btn-hover: #fff1cb;
+    }
+    body {
+      font-family:'Inter',Arial,sans-serif;
+      background: var(--bg);
+      color: #423224;
+      margin:0;
+      min-height:100vh;
+    }
+    .nav {
+      background:#fff3e4;
+      padding:14px 0 9px 0;
+      text-align:center;
+      box-shadow:0 1.5px 6px #8e5a2b09;
+      font-size:1em;
+    }
+    .nav a {
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+      margin:0 13px;
+      font-size:1.02em;
+      transition: color var(--transition);
+    }
+    .nav a.logo {
+      font-size:1.15em;
+      font-weight:900;
+      color:var(--primary);
+      letter-spacing:.02em;
+    }
+    .nav a:hover { color: var(--primary-dark); }
+
+    .container {
+      max-width: 350px;
+      margin: 28px auto 0 auto;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:1.3rem 1rem 1.7rem 1rem;
+      animation: fadein .7s cubic-bezier(.48,.2,.24,1);
+    }
+    @keyframes fadein { from {opacity:0;transform:translateY(22px);} to {opacity:1;transform:none;} }
+
+    h2 { color:var(--primary); font-weight:900; margin-top:.18em; margin-bottom:.6em;}
+    .desc { font-size:.99rem; color:#6d4a26; margin-bottom:.85em; letter-spacing:.01em;}
+
+    label { font-weight:600; color:var(--primary); font-size:.99em; display:block; margin-top:.28em;}
+    input,select {
+      width:100%; padding:.82em .95em;
+      border-radius:11px; border:1.2px solid var(--border-color);
+      font-size:.98em; margin-bottom:10px; background:var(--input-bg);
+      outline:none; transition: border var(--transition), background var(--transition);
+    }
+    input:focus, select:focus { border-color:var(--accent); background:#f0f6ff;}
+    input[type="tel"]::-webkit-input-placeholder { color: #bbb; }
+    input[type="tel"]::-moz-placeholder { color: #bbb; }
+    input[type="tel"]:-ms-input-placeholder { color: #bbb; }
+    input[type="tel"]::placeholder { color: #bbb; }
+    .kopi-pilihan {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; justify-content:center;
+    }
+    .kopi-btn {
+      background:#f5ece2; color:var(--primary);
+      border:1.2px solid var(--border-color);
+      border-radius:12px; padding:.48em .8em; cursor:pointer;
+      font-weight:700; font-size:.96em; margin-bottom:3px;
+      transition: background var(--transition), color var(--transition), border var(--transition);
+    }
+    .kopi-btn.selected, .kopi-btn:active {
+      background:linear-gradient(90deg,var(--primary) 70%, var(--accent) 100%);
+      color:#fff; border:1.3px solid var(--primary);
+      box-shadow: 0 2px 10px #c0976a18;
+    }
+    .total {
+      margin:.9em 0 .45em 0; font-size:.99em; color:#c08e5c;
+      background:#f9f6ed;border-radius:9px;padding:.65em .9em;
+      text-align:right; font-weight:600; letter-spacing:.01em;
+    }
+    button[type="submit"] {
+      width:100%; background:linear-gradient(90deg,var(--primary) 70%, var(--accent) 100%);
+      color:#fff; font-size:1.06rem; font-weight:800; padding:.95rem 0; border:none;
+      border-radius:var(--button-radius); margin:10px 0 0 0;
+      box-shadow:0 2px 11px #d2a06a15; cursor:pointer; transition: background var(--transition), box-shadow var(--transition);
+      letter-spacing:.01em;
+    }
+    button[type="submit"]:hover{
+      background:linear-gradient(90deg,var(--primary-dark) 70%, var(--primary) 100%);
+    }
+    .footer {
+      margin-top:34px; background:#f3ede5; color:#bfa073; padding:.7rem 0 .9rem 0;
+      text-align:center; font-size:.99em; letter-spacing:.01em; border-top:1.2px solid #e0e7ef;
+    }
+    .footer a { color:var(--primary); margin:0 4px; text-decoration:underline;}
+    @media (max-width:480px){
+      .container{border-radius:0; margin:0;}
+      .nav, .footer {font-size:.96em;}
+    }
+    #pembayaranInfo {
+      display:none;
+      margin-top:14px;
+      padding:0;
+      background:transparent;
+      border:none;
+      box-shadow:none;
+      animation: fadein .8s;
+      color:#6d4a26;
+      font-size:.99em;
+    }
+    .payinfo-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1.6px solid var(--info-accent);
+      margin: 0 auto 14px auto;
+      padding: 1.1em .8em 1.1em .8em;
+      max-width: 99%;
+    }
+    .payinfo-header {
+      font-size: 1.07em;
+      font-weight: 800;
+      color: var(--info-head);
+      text-align: center;
+      margin-bottom: .9em;
+      letter-spacing: .01em;
+    }
+    .payinfo-row {
+      margin-bottom: .8em;
+      text-align: center;
+    }
+    .payinfo-payuser {
+      font-size: .97em;
+      color: #8e5a2b;
+      font-weight: 600;
+      background: #f9f6ed;
+      border-radius: 7px;
+      padding: .18em 1.1em;
+      display: inline-block;
+      margin-bottom: .3em;
+      letter-spacing:.01em;
+    }
+    .payinfo-paycode {
+      font-size: .97em;
+      font-weight: 800;
+      color: #b8860b;
+      background: #fff4d1;
+      padding: .32em .7em;
+      border-radius: 7px;
+      margin-bottom: .4em;
+      letter-spacing: .07em;
+      box-shadow:0 1px 7px #f7deb286;
+      display: inline-block;
+    }
+    .payinfo-qr {
+      max-width: 120px;
+      border: 3.5px solid #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #c0986a1c;
+      margin: .6em auto .4em auto;
+      display: block;
+    }
+    .payinfo-amount {
+      font-size: .99em;
+      color: var(--primary);
+      font-weight: 800;
+      padding: .23em .75em;
+      background: #fffbe6;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: .23em;
+    }
+    .payinfo-expired {
+      color: #ba9034;
+      font-size: .96em;
+      margin-bottom: .3em;
+      text-align: center;
+    }
+    .payinfo-success {
+      background: #e6fbe8;
+      color: var(--info-success);
+      border: 1.3px solid #3ca05c;
+      border-radius: 8px;
+      font-weight:700;
+      text-align:center;
+      padding:.9em .4em;
+      margin:1em 0 .2em 0;
+      font-size:1.11em;
+      letter-spacing:.01em;
+      box-shadow:0 .5px 7px #74e1a233;
+      display:none;
+    }
+    .payinfo-instruksi-block {
+      background: var(--info-soft);
+      border-radius: 11px;
+      margin: 0 auto 12px auto;
+      padding: 1em .5em .8em .5em;
+      box-shadow: 0 1.5px 7px #eaf0fb2b;
+      border: 1px solid #ecd3b7;
+      max-width: 99%;
+    }
+    .payinfo-instruksi-header {
+      color: #223449;
+      font-size: 1.03em;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: .75em;
+      letter-spacing: .01em;
+    }
+    .instruksi-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6em;
+    }
+    .instruksi-accordion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .6em .90em;
+      background: #fae9d7;
+      color: #6d4a26;
+      font-weight: 600;
+      font-size: .98em;
+      border-radius: 8px;
+      box-shadow:0 1px 5px #eaf0fb10;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: background .18s;
+    }
+    .instruksi-accordion.open,
+    .instruksi-accordion:active {
+      background: #fff;
+      color: var(--primary);
+      font-weight:700;
+    }
+    .instruksi-accordion svg {
+      transition: transform .18s;
+      margin-left: 10px;
+      flex-shrink:0;
+    }
+    .instruksi-accordion.open svg {
+      transform: rotate(45deg);
+    }
+    .instruksi-content {
+      display: none;
+      padding: .5em 1em .45em 1.2em;
+      font-size: .97em;
+      color: #223449;
+      background: #fafdff;
+      border-left: 3px solid #d6a77a;
+      margin-bottom: .4em;
+      margin-top: -.3em;
+      border-radius: 0 8px 8px 0;
+      box-shadow:0 1px 7px #f7deb282;
+    }
+    .instruksi-content.open {
+      display: block;
+      animation: fadein .2s;
+    }
+    .btn-copy {
+      background: #ffe6ac;
+      border: 1px solid #bfa073;
+      border-radius: 7px;
+      color: #8e5a2b;
+      font-weight: 700;
+      font-size: .95em;
+      padding: .28em .75em;
+      margin-left:.5em;
+      cursor:pointer;
+      transition: background var(--transition);
+    }
+    .btn-copy:hover {
+      background: #fff4d1;
+    }
+
+    /* NEW: payinfo-status-btn styling */
+    .payinfo-status-btn {
+      display: inline-block;
+      background: var(--payinfo-btn);
+      color: var(--primary-dark);
+      border: 1.6px solid var(--payinfo-btn-border);
+      border-radius: 2rem;
+      font-size: 1.01em;
+      font-weight: 700;
+      padding: .61em 1.65em;
+      margin: .7em 0 .35em 0;
+      box-shadow: 0 2px 12px #c0976a19;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: 
+        background .17s, 
+        color .16s, 
+        border .15s, 
+        box-shadow .18s;
+    }
+    .payinfo-status-btn:active,
+    .payinfo-status-btn:focus {
+      background: var(--payinfo-btn-hover);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px #ffe9bb77;
+    }
+    .payinfo-status-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      background: #eee3d1;
+      color: #bfa073;
+      border-color: #e5c198;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a class="logo" href="/">Kopi Cinta</a>
+    <a href="index">Beranda</a>
+    <a href="dukungan">Beli Kopi</a>
+    <a href="kebijakan-privasi">Privasi</a>
+    <a href="ketentuan-layanan">Ketentuan</a>
+    <a href="kontak">Kontak</a>
+  </div>
+  <div class="container">
+    <h2>Beli Kopi Cinta untuk Komunitas</h2>
+    <div class="desc">
+      Dukung komunitas kami dengan membeli Kopi Cinta. Ini bukan donasi, tapi bentuk dukungan digital untuk menjaga komunitas tetap hidup.
+    </div>
+    <form id="kopiForm" autocomplete="off">
+      <label for="nama">Nama Kamu</label>
+      <input type="text" id="nama" name="nama" placeholder="Nama Lengkap" required>
+      <label for="nomor">Nomor WhatsApp / HP</label>
+      <input type="tel" id="nomor" name="nomor" inputmode="numeric" pattern="08[0-9]{8,12}" maxlength="15" placeholder="08xxxxxxxxxx" required>
+      <label for="metode">Metode Pembayaran</label>
+      <select name="metode" id="metode" required>
+        <option value="" disabled selected>Pilih metode pembayaran</option>
+        <option value="QRIS">QRIS (semua e-wallet & bank)</option>
+        <option value="BRIVA">BRI VA</option>
+        <option value="BNIVA">BNI VA</option>
+        <option value="MANDIRIVA">Mandiri VA</option>
+        <option value="PERMATAVA">Permata VA</option>
+        <option value="QRIS2">DANA</option>
+      </select>
+      <label for="jumlah">Jumlah Cangkir Kopi</label>
+      <div class="kopi-pilihan" id="kopiPilihan">
+        <button type="button" class="kopi-btn" data-value="1">1 Cangkir</button>
+        <button type="button" class="kopi-btn" data-value="3">3 Cangkir</button>
+        <button type="button" class="kopi-btn" data-value="5">5 Cangkir</button>
+        <button type="button" class="kopi-btn" data-value="10">10 Cangkir</button>
+      </div>
+      <input type="number" min="1" step="1" id="jumlah" name="jumlah" placeholder="Jumlah lain (min 1)" required>
+      <label for="harga">Harga per Cangkir</label>
+      <input type="text" id="harga" name="harga" value="5000" readonly>
+      <div class="total">Total: <span id="totalKopi">Rp 5.000</span></div>
+      <button type="submit">Beli Kopi Cinta Sekarang</button>
+    </form>
+    <div id="pembayaranInfo"></div>
+  </div>
+  <div class="footer">
+    &copy; 2025 Kopi Cinta • 
+    <a href="kebijakan-privasi">Kebijakan Privasi</a> • 
+    <a href="ketentuan-layanan">Ketentuan Layanan</a> • 
+    <a href="kontak">Kontak</a>
+  </div>
+  <script>
+    // Button pilihan cangkir
+    document.querySelectorAll('.kopi-btn').forEach(function(btn){
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.kopi-btn').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('jumlah').value = btn.getAttribute('data-value');
+        updateTotal();
+      });
+    });
+    document.getElementById('jumlah').addEventListener('input', function(){
+      document.querySelectorAll('.kopi-btn').forEach(x => x.classList.remove('selected'));
+      updateTotal();
+    });
+    document.getElementById('harga').addEventListener('input', updateTotal);
+
+    function updateTotal() {
+      var jumlah = parseInt(document.getElementById('jumlah').value) || 1;
+      var harga = parseInt(document.getElementById('harga').value) || 5000;
+      var total = jumlah * harga;
+      document.getElementById('totalKopi').textContent = "Rp " + total.toLocaleString('id-ID');
+    }
+    updateTotal();
+
+    document.getElementById('kopiForm').onsubmit = function(e) {
+      e.preventDefault();
+      var form = e.target;
+      var jumlah = parseInt(form.jumlah.value);
+      var harga = parseInt(form.harga.value) || 5000;
+      var nominal = jumlah * harga;
+      var nomor = form.nomor.value.trim();
+      var metode = form.metode.value;
+      var vaMetodes = ['BRIVA','BNIVA','MANDIRIVA','PERMATAVA'];
+      if (vaMetodes.includes(metode) && nominal < 20000) {
+        alert('Minimal pembayaran untuk Virtual Account adalah Rp 20.000');
+        return;
+      }
+      if (isNaN(jumlah) || jumlah < 1) {
+        alert('Minimal 1 cangkir Kopi Cinta.');
+        return;
+      }
+      if (!form.metode.value) {
+        alert('Silakan pilih metode pembayaran!');
+        return;
+      }
+      if (!/^08[0-9]{8,12}$/.test(nomor)) {
+        alert('Nomor HP/WA harus dimulai 08 dan 10-15 digit.');
+        form.nomor.focus();
+        return;
+      }
+      var submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memproses...';
+      var formData = new FormData(form);
+      formData.append('nominal', nominal);
+      fetch('kopi_cinta_tripay.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Beli Kopi Cinta Sekarang';
+        if (data && data.success && data.data) {
+          tampilkanInfoPembayaran(data.data, metode);
+        } else if (data && data.message) {
+          alert('Gagal membuat pembayaran: ' + data.message);
+        } else {
+          alert('Gagal membuat pembayaran. Coba lagi.');
+        }
+      })
+      .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Beli Kopi Cinta Sekarang';
+        alert('Terjadi kesalahan jaringan.');
+      });
+    };
+
+    // Accordion style instruksi
+    function createAccordionInstruksi(instructions) {
+      let html = '';
+      instructions.forEach((item, idx) => {
+        const id = `instruksi-${idx}`;
+        html += `
+          <button class="instruksi-accordion" type="button" onclick="toggleInstruksi('${id}')">
+            ${item.title ?? "Instruksi"}
+            <svg width="18" height="18" fill="none" stroke="#223449" stroke-width="2" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+          </button>
+          <div class="instruksi-content" id="${id}">
+            <ol>${(item.steps||[]).map(step=>`<li>${step}</li>`).join('')}</ol>
+          </div>
+        `;
+      });
+      return html;
+    }
+    window.toggleInstruksi = function(id) {
+      var acc = document.getElementById(id);
+      var btn = acc.previousElementSibling;
+      if(acc.classList.contains('open')) {
+        acc.classList.remove('open');
+        btn.classList.remove('open');
+      } else {
+        document.querySelectorAll('.instruksi-content.open').forEach(x=>x.classList.remove('open'));
+        document.querySelectorAll('.instruksi-accordion.open').forEach(x=>x.classList.remove('open'));
+        acc.classList.add('open');
+        btn.classList.add('open');
+      }
+    }
+
+    // Cek status pembayaran Tripay (REAL)
+    function cekStatusPembayaran(ref) {
+      const statusBtn = document.getElementById('payinfoStatusBtn');
+      statusBtn.disabled = true;
+      statusBtn.textContent = "Memeriksa...";
+      fetch('cek_status_tripay.php?reference=' + encodeURIComponent(ref))
+        .then(response => response.json())
+        .then(data => {
+          if (data.data && (data.data.status === 'PAID' || data.data.status === 'SUCCESS' || data.data.status === 'SETTLED')) {
+            pembayaranDiterima();
+          } else {
+            alert("Pembayaran belum diterima, silakan cek kembali beberapa saat lagi.");
+            statusBtn.disabled = false;
+            statusBtn.textContent = "Cek Status Pembayaran";
+          }
+        })
+        .catch(() => {
+          alert('Gagal cek status pembayaran, periksa koneksi.');
+          statusBtn.disabled = false;
+          statusBtn.textContent = "Cek Status Pembayaran";
+        });
+    }
+
+    function pembayaranDiterima() {
+      document.getElementById('payinfoSuccess').style.display = '';
+      // Hilangkan card metode pembayaran, info nominal, QR, dll
+      let rows = document.querySelectorAll('.payinfo-row > *:not(.payinfo-success)');
+      rows.forEach(el => el.style.display = 'none');
+      // Hilangkan instruksi pembayaran
+      let instruksiBlock = document.querySelector('.payinfo-instruksi-block');
+      if(instruksiBlock) instruksiBlock.style.display = 'none';
+    }
+
+    function tampilkanInfoPembayaran(data, metode) {
+      var infoDiv = document.getElementById('pembayaranInfo');
+      let html = `<div class="payinfo-card">
+        <div class="payinfo-header">Instruksi Pembayaran</div>
+        <div class="payinfo-row">
+          ${data.nama ? `<div class="payinfo-payuser">${data.nama}</div>` : ""}
+          ${data.qr_url ? `<img src='${data.qr_url}' class='payinfo-qr' alt='QRIS'><br>` : ""}
+          ${data.pay_code ? `<div class='payinfo-paycode'>${data.pay_code} <button class='btn-copy' onclick="salinKode('${data.pay_code}')">Salin</button></div>` : ""}
+          ${data.amount ? `<div class='payinfo-amount'>Nominal: Rp ${Number(data.amount).toLocaleString('id-ID')}</div>` : ""}
+          ${data.expired_time ? `<div class='payinfo-expired'>Berlaku sampai: ${new Date(data.expired_time*1000).toLocaleString('id-ID')}</div>` : ""}
+          <button type="button" class="payinfo-status-btn" id="payinfoStatusBtn" onclick="cekStatusPembayaran('${data.reference||''}')">Cek Status Pembayaran</button>
+          <div class="payinfo-success" id="payinfoSuccess">
+            <div style="font-size:1.18em;font-weight:800;margin-bottom:.13em;">Pembayaran Diterima</div>
+            <div>Terima kasih atas dukungan kamu 🙏</div>
+          </div>
+        </div>
+      </div>`;
+
+      if(data.instructions && Array.isArray(data.instructions)) {
+        html += `<div class="payinfo-instruksi-block">
+          <div class="payinfo-instruksi-header">Instruksi Pembayaran</div>
+          <div class="instruksi-list">${createAccordionInstruksi(data.instructions)}</div>
+        </div>`;
+      }
+      infoDiv.innerHTML = html;
+      infoDiv.style.display = 'block';
+      window.scrollTo({top:infoDiv.offsetTop-30, behavior:'smooth'});
+    }
+
+    function salinKode(kode) {
+      navigator.clipboard.writeText(kode);
+      alert("Kode pembayaran telah disalin!");
+    }
+  </script>
+</body>
+</html>

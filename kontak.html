@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kontak Dukungan - Kopi Cinta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8e5a2b;
+      --primary-dark: #6f401e;
+      --accent: #d6a77a;
+      --bg: #fcf6ef;
+      --white: #fff;
+      --shadow: 0 4px 14px #b8875d18;
+      --radius: 16px;
+      --border-color: #ecd3b7;
+    }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--bg);
+      color: #423224;
+      margin: 0;
+      min-height: 100vh;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .contact-container {
+      background: var(--white);
+      margin: 38px auto 0 auto;
+      padding: 2.2rem 1.5rem 2.5rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 470px;
+      width: 100%;
+      animation: fadein .7s cubic-bezier(.48,.2,.24,1);
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(22px);}
+      to { opacity: 1; transform: none;}
+    }
+    h1 {
+      color: var(--primary);
+      font-size: 2em;
+      font-weight: 900;
+      margin-top: 0;
+      margin-bottom: .65em;
+      letter-spacing: .01em;
+      text-align: center;
+    }
+    p {
+      font-size: 1.08em;
+      color: #6d4a26;
+      margin-bottom: 1.2em;
+      letter-spacing: .01em;
+      line-height: 1.7;
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 1.8em auto;
+      max-width: 300px;
+      text-align: center;
+    }
+    ul li {
+      font-size: 1.08em;
+      color: #8e5a2b;
+      margin-bottom: .7em;
+      background: #f9f6ed;
+      padding: .65em;
+      border-radius: 10px;
+      letter-spacing: .01em;
+      box-shadow: 0 1px 7px #eacda318;
+      font-weight: 600;
+    }
+    ul li a {
+      color: #8e5a2b;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.17s;
+    }
+    ul li a:hover {
+      color: var(--primary-dark);
+    }
+    .contact-footer {
+      margin-top: 1.8em;
+      text-align: center;
+      font-size: 1em;
+      color: #bfa073;
+      letter-spacing: .01em;
+      background: #f3ede5;
+      padding: 1.1em 0 .9em 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+      border-top: 1.2px solid #ecd3b7;
+      box-shadow: 0 -1.5px 6px #e0e7ef11;
+    }
+    .contact-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 6px;
+      font-weight: 600;
+      transition: color 0.17s;
+    }
+    .contact-footer a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+    @media (max-width:520px){
+      .contact-container {
+        border-radius: 0;
+        margin: 0;
+        max-width: 100vw;
+        min-height: 100vh;
+        padding: 1.5rem 0.5rem 2.2rem 0.5rem;
+      }
+      .contact-footer {
+        border-radius: 0;
+        font-size: .97em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-container">
+    <h1>Kontak Dukungan</h1>
+    <p>Jika ada pertanyaan atau kendala, silakan hubungi kami:</p>
+    <ul>
+      <li>Email: <a href="mailto:admin@a-botz.my.id">admin@a-botz.my.id</a></li>
+      <li>WhatsApp: <a href="https://wa.me/62881011847772" target="_blank" rel="noopener">0881011847772</a></li>
+    </ul>
+    <div class="contact-footer">
+      <a href="/">Beranda</a> • 
+      <a href="kebijakan-privasi">Kebijakan Privasi</a> • 
+      <a href="ketentuan-layanan">Ketentuan Layanan</a>
+    </div>
+  </div>
+</body>
+</html>
